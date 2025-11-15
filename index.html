@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Search App</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; }
+  input { padding: 8px; width: 200px; }
+  button { padding: 8px 12px; margin-left: 5px; }
+  .movie { margin-top: 20px; }
+  img { width: 200px; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <h2>🎬 Movie Search</h2>
+  <input type="text" id="movieInput" placeholder="Enter movie name...">
+  <button id="searchBtn">Search</button>
+  <div class="movie" id="movieResult"></div>
+
+  <script>
+    const btn = document.getElementById("searchBtn");
+    const input = document.getElementById("movieInput");
+    const result = document.getElementById("movieResult");
+
+    btn.addEventListener("click", async () => {
+      const movie = input.value.trim();
+      if (!movie) return alert("Enter movie name first!");
+      const res = await fetch(`https://www.omdbapi.com/?t=${movie}&apikey=564727fa`);
+      const data = await res.json();
+
+      // result show karo
+      if (data.Response === "True") {
+        result.innerHTML = `
+          <h3>${data.Title}</h3>
+          <img src="${data.Poster}" alt="Poster">
+          <p>🎭 ${data.Genre}</p>
+          <p>⭐ ${data.imdbRating}</p>
+        `;
+      } else {
+        result.innerHTML = `<p>Movie not found!</p>`;
+      }
+    });
+  </script>
+</body>
+</html>
